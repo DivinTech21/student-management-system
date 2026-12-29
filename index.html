@@ -6,213 +6,187 @@
 <title>Student Management System — Headteacher Portal</title>
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #203047; }
-header { background: #123b66; color: white; padding: 24px; text-align: center; }
-.container { max-width: 1000px; margin: 25px auto; padding: 15px; }
-.card { background: white; padding: 24px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 8px #00000012; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
-@media (max-width: 650px) { .form-grid { grid-template-columns: 1fr; } }
+body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #141318; color: #1e293b; }
+.hidden { display: none !important; }
+
+/* 1. SPLIT-SCREEN LOGIN */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: linear-gradient(90deg, #141318 50%, #7d52e6 50%);
+}
+.split-card {
+    width: 100%;
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+.login-left { background: #1c1b21; color: #fff; padding: 38px 42px; }
+.login-left h2 { margin: 0 0 6px; font-size: 28px; }
+.login-left p.subtitle { margin: 0 0 22px; color: #9ca3af; font-size: 14px; }
+.dark-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.dark-group { display: flex; flex-direction: column; position: relative; }
+.dark-group.full-width { grid-column: 1 / -1; }
+.dark-group label { font-size: 12px; color: #a1a1aa; margin-bottom: 4px; }
+.dark-group input, .dark-group select {
+    width: 100%; background: transparent; border: none; border-bottom: 1px solid #3f3f46;
+    color: #fff; padding: 9px 2px; font-size: 14px; outline: none;
+}
+.dark-group select option { background: #1c1b21; color: #fff; }
+.dark-group input:focus, .dark-group select:focus { border-bottom-color: #936bf0; }
+.toggle-pass {
+    position: absolute; right: 4px; bottom: 8px; background: none; border: none;
+    color: #a1a1aa; cursor: pointer; font-size: 14px;
+}
+.btn-purple {
+    width: 100%; background: #936bf0; color: #fff; border: none; padding: 13px;
+    margin-top: 24px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+.btn-purple:hover { background: #7c4fe6; }
+.login-right {
+    background: linear-gradient(135deg, #9870f5 0%, #8358e8 100%);
+    color: #fff; padding: 42px 34px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.login-right h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; }
+.login-right p { margin: 0; font-size: 14px; color: #ede9fe; }
+
+/* 2. SIDEBAR DASHBOARD (SECOND IMAGE STYLE) */
+.app-layout { display: flex; min-height: 100vh; background: #f6f7f9; }
+.sidebar {
+    width: 240px; background: #ffffff; border-right: 1px solid #e5e7eb;
+    padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #1f2937; padding: 0 10px 24px; }
+.brand-dot { width: 28px; height: 28px; border-radius: 8px; background: #2d6a4f; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px;
+    color: #4b5563; font-size: 14px; font-weight: 500; cursor: pointer; margin-bottom: 6px; border: none; background: none; width: 100%; text-align: left;
+}
+.nav-item.active { background: #fff1e6; color: #d97706; font-weight: 600; }
+.nav-item:hover:not(.active) { background: #f3f4f6; }
+.main-area { flex: 1; padding: 24px 30px; overflow-y: auto; }
+
+.topbar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px;
+}
+.topbar-title h2 { margin: 0; font-size: 22px; color: #111827; }
+.topbar-title span { font-size: 12px; color: #6b7280; }
+.search-box {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 9px 14px; width: 260px; font-size: 14px;
+}
+.profile-pill {
+    display: flex; align-items: center; gap: 10px; background: #fff; padding: 7px 14px;
+    border-radius: 30px; border: 1px solid #e5e7eb; font-size: 13px;
+}
+.avatar-circle {
+    width: 32px; height: 32px; border-radius: 50%; background: #2d6a4f; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: bold;
+}
+
+/* WARM GREEN-ORANGE BANNER */
+.hero-banner {
+    background: linear-gradient(95deg, #d99b52 0%, #7d9674 48%, #2d6a4f 100%);
+    border-radius: 16px; padding: 26px 30px; color: #fff; margin-bottom: 22px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.hero-banner small { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 12px; }
+.hero-banner h3 { margin: 10px 0 6px; font-size: 22px; max-width: 520px; }
+.hero-banner p { margin: 0; font-size: 13px; opacity: 0.92; }
+
+/* 4 STAT CARDS */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
+.stat-card {
+    background: #fff; padding: 18px; border-radius: 14px; border: 1px solid #eef0f3;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+.stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.stat-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; }
+.badge-pill { font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: 600; }
+.stat-label { font-size: 13px; color: #6b7280; margin: 0 0 4px; }
+.stat-value { font-size: 24px; font-weight: 700; color: #111827; margin: 0; }
+
+/* CONTENT CARDS & FORMS */
+.panel-card { background: #fff; padding: 22px; border-radius: 14px; border: 1px solid #eef0f3; margin-bottom: 20px; }
+.panel-card h3 { margin: 0 0 14px; font-size: 17px; color: #111827; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form-group { display: flex; flex-direction: column; }
 .form-group.full-width { grid-column: 1 / -1; }
-label { font-size: 13px; font-weight: bold; color: #334155; margin-bottom: 4px; }
-input, select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
-input:focus, select:focus { outline: none; border-color: #1769aa; }
-button { background: #1769aa; color: white; border: 0; padding: 12px 18px; margin-top: 12px; margin-right: 6px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
-button:hover { background: #104b7c; }
-.delete { background: #bd3535; padding: 8px 12px; margin-top: 0; }
-.edit-btn { padding: 8px 12px; margin-top: 0; }
-.logout { background: #475569; float: right; margin-top: 0; }
-.profile-bar { display: flex; flex-wrap: wrap; gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 16px; border-radius: 8px; margin-top: 12px; font-size: 14px; }
-.stats { background: #e6eef7; padding: 15px; border-radius: 8px; font-size: 20px; font-weight: bold; }
-table { width: 100%; border-collapse: collapse; background: white; margin-top: 10px; }
-th, td { padding: 11px; text-align: left; border-bottom: 1px solid #ddd; }
-th { background: #e6eef7; }
-.hidden { display: none; }
-.notice { color: #b91c1c; font-size: 14px; margin-top: 10px; }
-.success { color: #15803d; font-size: 14px; font-weight: bold; }
+.form-group label { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 5px; }
+.form-group input, .form-group select {
+    padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
+}
+.btn-green {
+    background: #2d6a4f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px; margin-right: 6px;
+}
+.btn-green:hover { background: #1b4332; }
+.btn-light { background: #f3f4f6; color: #374151; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 14px; }
+.btn-sm-edit { background: #fff1e6; color: #d97706; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-right: 4px; }
+.btn-sm-del { background: #fee2e2; color: #dc2626; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+th { color: #6b7280; font-weight: 600; background: #f9fafb; }
+.success { color: #15803d; font-size: 13px; font-weight: 600; margin-top: 10px; }
+.notice { color: #dc2626; font-size: 13px; margin-top: 10px; }
+
+@media (max-width: 860px) {
+    .login-wrapper { background: #141318; }
+    .split-card { grid-template-columns: 1fr; }
+    .login-right { order: -1; padding: 28px; }
+    .app-layout { flex-direction: column; }
+    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e5e7eb; padding: 14px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+    .dark-grid, .form-grid, .stats-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
 
-<header>
-    <h1 id="headerSchoolTitle">STUDENT MANAGEMENT SYSTEM</h1>
-    <p>Headteacher Administration Portal</p>
-</header>
-
-<div class="container">
-
-    <section id="loginPage" class="card">
-        <h2>Headteacher Administration Sign In</h2>
-        <p>Please provide your official administrative credentials to access the school dashboard.</p>
-
-        <form id="loginForm">
-            <div class="form-grid">
-                <div class="form-group">
-                    <label for="htName">Headteacher Full Name *</label>
-                    <input id="htName" placeholder="Enter full name" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="htStaffId">Staff ID *</label>
-                    <input id="htStaffId" placeholder="Enter staff ID" required>
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="schoolName">School Name *</label>
-                    <input id="schoolName" placeholder="Enter school name" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="htEmail">Official Email *</label>
-                    <input id="htEmail" type="email" placeholder="Enter official email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="htPhone">Phone Number *</label>
-                    <input id="htPhone" type="tel" placeholder="Enter phone number" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="academicTerm">Academic Year & Term *</label>
-                    <select id="academicTerm" required>
-                        <option value="">Select current term</option>
-                        <option value="2026 - Term 1">2026 - Term 1</option>
-                        <option value="2026 - Term 2">2026 - Term 2</option>
-                        <option value="2026 - Term 3">2026 - Term 3</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="password">Portal Password *</label>
-                    <input id="password" type="password" placeholder="Enter password" minlength="6" required>
-                </div>
-            </div>
-
-            <button type="submit">Access Administration Portal</button>
-        </form>
-        <p id="loginMessage" class="notice"></p>
-    </section>
-
-    <section id="dashboard" class="hidden">
-        <div class="card">
-            <button class="logout" onclick="logout()">Logout</button>
-            <h2 id="welcomeTitle">Welcome, Headteacher</h2>
-            <p>Manage student enrollment, class assignments, and school records.</p>
-
-            <div class="profile-bar">
-                <span><strong>School:</strong> <span id="dispSchool"></span></span>
-                <span><strong>Staff ID:</strong> <span id="dispStaffId"></span></span>
-                <span><strong>Email:</strong> <span id="dispEmail"></span></span>
-                <span><strong>Phone:</strong> <span id="dispPhone"></span></span>
-                <span><strong>Term:</strong> <span id="dispTerm"></span></span>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Dashboard Statistics</h2>
-            <p class="stats">Total Enrolled Students: <span id="total">0</span></p>
-        </div>
-
-        <div class="card">
-            <h2>Register Student</h2>
-            <form id="studentForm">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="name">Student Full Name *</label>
-                        <input id="name" placeholder="Enter student full name" required>
+<!-- 1. SPLIT-SCREEN LOGIN PAGE -->
+<div id="loginPage" class="login-wrapper">
+    <div class="split-card">
+        <div class="login-left">
+            <h2>Login</h2>
+            <p class="subtitle">Enter your Headteacher administration details</p>
+            <form id="loginForm">
+                <div class="dark-grid">
+                    <div class="dark-group">
+                        <label for="htName">Headteacher Full Name *</label>
+                        <input id="htName" placeholder="Enter full name" required>
                     </div>
-
-                    <div class="form-group">
-                        <label for="studentId">Student ID *</label>
-                        <input id="studentId" placeholder="Enter student ID" required>
+                    <div class="dark-group">
+                        <label for="htStaffId">Staff ID *</label>
+                        <input id="htStaffId" placeholder="Enter staff ID" required>
                     </div>
-
-                    <div class="form-group">
-                        <label for="studentClass">Student Class *</label>
-                        <input id="studentClass" placeholder="Enter student class" required>
+                    <div class="dark-group full-width">
+                        <label for="schoolName">School Name *</label>
+                        <input id="schoolName" placeholder="Enter school name" required>
                     </div>
-
-                    <div class="form-group">
-                        <label for="gender">Gender</label>
-                        <select id="gender">
-                            <option value="">Select gender</option>
-                            <option value="Male">Male</option>
-                            <option value="Female">Female</option>
+                    <div class="dark-group">
+                        <label for="htEmail">Official Email *</label>
+                        <input id="htEmail" type="email" placeholder="Enter official email" required>
+                    </div>
+                    <div class="dark-group">
+                        <label for="htPhone">Phone Number *</label>
+                        <input id="htPhone" type="tel" placeholder="Enter phone number" required>
+                    </div>
+                    <div class="dark-group">
+                        <label for="academicTerm">Academic Year & Term *</label>
+                        <select id="academicTerm" required>
+                            <option value="">Select current term</option>
+                            <option value="2026 - Term 1">2026 - Term 1</option>
+                            <option value="2026 - Term 2">2026 - Term 2</option>
+                            <option value="2026 - Term 3">2026 - Term 3</option>
                         </select>
                     </div>
-
-                    <div class="form-group full-width">
-                        <label for="email">Parent / Student Email</label>
-                        <input id="email" type="email" placeholder="Enter email address">
-                    </div>
-                </div>
-
-                <button type="submit">Save Student</button>
-                <button type="button" onclick="resetForm()">Clear</button>
-            </form>
-            <p id="formMessage" class="success"></p>
-        </div>
-
-        <div class="card">
-            <h2>Student Records</h2>
-            <input id="search" placeholder="Search by student name or student ID">
-            <div style="overflow-x:auto">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Name</th>
-                            <th>Student ID</th>
-                            <th>Class</th>
-                            <th>Gender</th>
-                            <th>Email</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentList"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-</div>
-
-<script>
-let students = JSON.parse(localStorage.getItem("student_management_demo") || "[]");
-let adminProfile = JSON.parse(localStorage.getItem("headteacher_profile") || "null");
-let editIndex = -1;
-
-const loginPage = document.getElementById("loginPage");
-const dashboard = document.getElementById("dashboard");
-const form = document.getElementById("studentForm");
-
-function loadDashboard(profile) {
-    document.getElementById("headerSchoolTitle").textContent = profile.schoolName.toUpperCase();
-    document.getElementById("welcomeTitle").textContent = "Welcome, " + profile.htName;
-    document.getElementById("dispSchool").textContent = profile.schoolName;
-    document.getElementById("dispStaffId").textContent = profile.htStaffId;
-    document.getElementById("dispEmail").textContent = profile.htEmail;
-    document.getElementById("dispPhone").textContent = profile.htPhone;
-    document.getElementById("dispTerm").textContent = profile.academicTerm;
-    loginPage.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    displayStudents();
-}
-
-if (adminProfile) { loadDashboard(adminProfile); }
-
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-    const profile = {
-        htName: document.getElementById("htName").value.trim(),
-        htStaffId: document.getElementById("htStaffId").value.trim(),
-        schoolName: document.getElementById("schoolName").value.trim(),
-        htEmail: document.getElementById("htEmail").value.trim(),
-        htPhone: document.getElementById("htPhone").value.trim(),
-        academicTerm: document.getElementById("academicTerm").value
-    };
-    localStorage.setItem("headteacher_profile", JSON.stringify(profile));
-    document.getElementById("loginMessage").textContent = "";
-    loadDashboard(profile);
-});
-
-function logout() {
-    localStorage.removeItem("headteacher_profile");
+                    <div class="dark-group">
+                        <label for="password">Password *</label>
