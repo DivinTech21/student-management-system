@@ -330,7 +330,6 @@ function loadDashboard(profile) {
     displayStudents();
 }
 
-// Automatically restore session if already signed in
 if (adminProfile) {
     loadDashboard(adminProfile);
 }
@@ -338,3 +337,5 @@ if (adminProfile) {
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
 
+    const profile = {
+        htName: document.getElementById("htName").value.trim(),
