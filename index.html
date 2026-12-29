@@ -4,149 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Student Management System — Headteacher Portal</title>
-
 <style>
 * { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #203047;
-}
-
-header {
-    background: #123b66;
-    color: white;
-    padding: 24px;
-    text-align: center;
-}
-
-.container {
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 15px;
-}
-
-.card {
-    background: white;
-    padding: 24px;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #00000012;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 10px;
-}
-
-@media (max-width: 650px) {
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-}
-
-.form-group.full-width {
-    grid-column: 1 / -1;
-}
-
-label {
-    font-size: 13px;
-    font-weight: bold;
-    color: #334155;
-    margin-bottom: 4px;
-}
-
-input, select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 14px;
-}
-
-input:focus, select:focus {
-    outline: none;
-    border-color: #1769aa;
-}
-
-button {
-    background: #1769aa;
-    color: white;
-    border: 0;
-    padding: 12px 18px;
-    margin-top: 12px;
-    margin-right: 6px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: bold;
-}
-
+body { margin: 0; font-family: Arial, sans-serif; background: #f1f5f9; color: #203047; }
+header { background: #123b66; color: white; padding: 24px; text-align: center; }
+.container { max-width: 1000px; margin: 25px auto; padding: 15px; }
+.card { background: white; padding: 24px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 8px #00000012; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+@media (max-width: 650px) { .form-grid { grid-template-columns: 1fr; } }
+.form-group { display: flex; flex-direction: column; }
+.form-group.full-width { grid-column: 1 / -1; }
+label { font-size: 13px; font-weight: bold; color: #334155; margin-bottom: 4px; }
+input, select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+input:focus, select:focus { outline: none; border-color: #1769aa; }
+button { background: #1769aa; color: white; border: 0; padding: 12px 18px; margin-top: 12px; margin-right: 6px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; }
 button:hover { background: #104b7c; }
 .delete { background: #bd3535; padding: 8px 12px; margin-top: 0; }
 .edit-btn { padding: 8px 12px; margin-top: 0; }
 .logout { background: #475569; float: right; margin-top: 0; }
-
-.profile-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 12px 16px;
-    border-radius: 8px;
-    margin-top: 12px;
-    font-size: 14px;
-}
-
-.stats {
-    background: #e6eef7;
-    padding: 15px;
-    border-radius: 8px;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    margin-top: 10px;
-}
-
-th, td {
-    padding: 11px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-}
-
+.profile-bar { display: flex; flex-wrap: wrap; gap: 16px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 16px; border-radius: 8px; margin-top: 12px; font-size: 14px; }
+.stats { background: #e6eef7; padding: 15px; border-radius: 8px; font-size: 20px; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; background: white; margin-top: 10px; }
+th, td { padding: 11px; text-align: left; border-bottom: 1px solid #ddd; }
 th { background: #e6eef7; }
-
 .hidden { display: none; }
-
-.notice {
-    color: #b91c1c;
-    font-size: 14px;
-    margin-top: 10px;
-}
-
-.success {
-    color: #15803d;
-    font-size: 14px;
-    font-weight: bold;
-}
+.notice { color: #b91c1c; font-size: 14px; margin-top: 10px; }
+.success { color: #15803d; font-size: 14px; font-weight: bold; }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -156,7 +41,6 @@ th { background: #e6eef7; }
 
 <div class="container">
 
-    <!-- HEADTEACHER LOGIN PAGE -->
     <section id="loginPage" class="card">
         <h2>Headteacher Administration Sign In</h2>
         <p>Please provide your official administrative credentials to access the school dashboard.</p>
@@ -165,33 +49,33 @@ th { background: #e6eef7; }
             <div class="form-grid">
                 <div class="form-group">
                     <label for="htName">Headteacher Full Name *</label>
-                    <input id="htName" placeholder="e.g., Mr. Jean Bosco Uwimana" required>
+                    <input id="htName" placeholder="Enter full name" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="htStaffId">Staff / Registration ID *</label>
-                    <input id="htStaffId" placeholder="e.g., HT-2026-041" required>
+                    <label for="htStaffId">Staff ID *</label>
+                    <input id="htStaffId" placeholder="Enter staff ID" required>
                 </div>
 
                 <div class="form-group full-width">
-                    <label for="schoolName">School / Institution Name *</label>
-                    <input id="schoolName" placeholder="e.g., Kigali Excellence Secondary School" required>
+                    <label for="schoolName">School Name *</label>
+                    <input id="schoolName" placeholder="Enter school name" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="htEmail">Official School Email *</label>
-                    <input id="htEmail" type="email" placeholder="headteacher@school.edu" required>
+                    <label for="htEmail">Official Email *</label>
+                    <input id="htEmail" type="email" placeholder="Enter official email" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="htPhone">Official Phone Number *</label>
-                    <input id="htPhone" type="tel" placeholder="e.g., +250 788 000 000" required>
+                    <label for="htPhone">Phone Number *</label>
+                    <input id="htPhone" type="tel" placeholder="Enter phone number" required>
                 </div>
 
                 <div class="form-group">
                     <label for="academicTerm">Academic Year & Term *</label>
                     <select id="academicTerm" required>
-                        <option value="">-- Select Current Term --</option>
+                        <option value="">Select current term</option>
                         <option value="2026 - Term 1">2026 - Term 1</option>
                         <option value="2026 - Term 2">2026 - Term 2</option>
                         <option value="2026 - Term 3">2026 - Term 3</option>
@@ -199,20 +83,17 @@ th { background: #e6eef7; }
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Portal Access Password *</label>
-                    <input id="password" type="password" placeholder="Enter your portal password (min. 6 characters)" minlength="6" required>
+                    <label for="password">Portal Password *</label>
+                    <input id="password" type="password" placeholder="Enter password" minlength="6" required>
                 </div>
             </div>
 
             <button type="submit">Access Administration Portal</button>
         </form>
-
         <p id="loginMessage" class="notice"></p>
     </section>
 
-    <!-- HEADTEACHER DASHBOARD -->
     <section id="dashboard" class="hidden">
-
         <div class="card">
             <button class="logout" onclick="logout()">Logout</button>
             <h2 id="welcomeTitle">Welcome, Headteacher</h2>
@@ -229,35 +110,32 @@ th { background: #e6eef7; }
 
         <div class="card">
             <h2>Dashboard Statistics</h2>
-            <p class="stats">
-                Total Enrolled Students: <span id="total">0</span>
-            </p>
+            <p class="stats">Total Enrolled Students: <span id="total">0</span></p>
         </div>
 
         <div class="card">
             <h2>Register Student</h2>
-
             <form id="studentForm">
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="name">Student Full Name *</label>
-                        <input id="name" placeholder="Student full name" required>
+                        <input id="name" placeholder="Enter student full name" required>
                     </div>
 
                     <div class="form-group">
                         <label for="studentId">Student ID *</label>
-                        <input id="studentId" placeholder="e.g., STU-001" required>
+                        <input id="studentId" placeholder="Enter student ID" required>
                     </div>
 
                     <div class="form-group">
-                        <label for="studentClass">Student Class / Grade *</label>
-                        <input id="studentClass" placeholder="e.g., Senior 1 A" required>
+                        <label for="studentClass">Student Class *</label>
+                        <input id="studentClass" placeholder="Enter student class" required>
                     </div>
 
                     <div class="form-group">
                         <label for="gender">Gender</label>
                         <select id="gender">
-                            <option value="">-- Select Gender --</option>
+                            <option value="">Select gender</option>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                         </select>
@@ -265,22 +143,19 @@ th { background: #e6eef7; }
 
                     <div class="form-group full-width">
                         <label for="email">Parent / Student Email</label>
-                        <input id="email" type="email" placeholder="parent@example.com">
+                        <input id="email" type="email" placeholder="Enter email address">
                     </div>
                 </div>
 
                 <button type="submit">Save Student</button>
                 <button type="button" onclick="resetForm()">Clear</button>
             </form>
-
             <p id="formMessage" class="success"></p>
         </div>
 
         <div class="card">
             <h2>Student Records</h2>
-
-            <input id="search" placeholder="Search by student name or student ID...">
-
+            <input id="search" placeholder="Search by student name or student ID">
             <div style="overflow-x:auto">
                 <table>
                     <thead>
@@ -297,19 +172,12 @@ th { background: #e6eef7; }
                 </table>
             </div>
         </div>
-
     </section>
 </div>
 
 <script>
-let students = JSON.parse(
-    localStorage.getItem("student_management_demo") || "[]"
-);
-
-let adminProfile = JSON.parse(
-    localStorage.getItem("headteacher_profile") || "null"
-);
-
+let students = JSON.parse(localStorage.getItem("student_management_demo") || "[]");
+let adminProfile = JSON.parse(localStorage.getItem("headteacher_profile") || "null");
 let editIndex = -1;
 
 const loginPage = document.getElementById("loginPage");
@@ -324,18 +192,27 @@ function loadDashboard(profile) {
     document.getElementById("dispEmail").textContent = profile.htEmail;
     document.getElementById("dispPhone").textContent = profile.htPhone;
     document.getElementById("dispTerm").textContent = profile.academicTerm;
-
     loginPage.classList.add("hidden");
     dashboard.classList.remove("hidden");
     displayStudents();
 }
 
-if (adminProfile) {
-    loadDashboard(adminProfile);
-}
+if (adminProfile) { loadDashboard(adminProfile); }
 
 document.getElementById("loginForm").addEventListener("submit", function(e) {
     e.preventDefault();
-
     const profile = {
         htName: document.getElementById("htName").value.trim(),
+        htStaffId: document.getElementById("htStaffId").value.trim(),
+        schoolName: document.getElementById("schoolName").value.trim(),
+        htEmail: document.getElementById("htEmail").value.trim(),
+        htPhone: document.getElementById("htPhone").value.trim(),
+        academicTerm: document.getElementById("academicTerm").value
+    };
+    localStorage.setItem("headteacher_profile", JSON.stringify(profile));
+    document.getElementById("loginMessage").textContent = "";
+    loadDashboard(profile);
+});
+
+function logout() {
+    localStorage.removeItem("headteacher_profile");
