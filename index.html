@@ -9,23 +9,14 @@
 body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #141318; color: #1e293b; }
 .hidden { display: none !important; }
 
-/* 1. SPLIT-SCREEN LOGIN */
+/* SPLIT-SCREEN LOGIN */
 .login-wrapper {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: linear-gradient(90deg, #141318 50%, #7d52e6 50%);
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 20px; background: linear-gradient(90deg, #141318 50%, #7d52e6 50%);
 }
 .split-card {
-    width: 100%;
-    max-width: 1040px;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    width: 100%; max-width: 1040px; display: grid; grid-template-columns: 1.1fr 0.9fr;
+    border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
 }
 .login-left { background: #1c1b21; color: #fff; padding: 38px 42px; }
 .login-left h2 { margin: 0 0 6px; font-size: 28px; }
@@ -35,14 +26,13 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #14131
 .dark-group.full-width { grid-column: 1 / -1; }
 .dark-group label { font-size: 12px; color: #a1a1aa; margin-bottom: 4px; }
 .dark-group input, .dark-group select {
-    width: 100%; background: transparent; border: none; border-bottom: 1px solid #3f3f46;
-    color: #fff; padding: 9px 2px; font-size: 14px; outline: none;
+    width: 100%; background: #26252d; border: 1px solid #3f3f46; border-radius: 6px;
+    color: #fff; padding: 10px 12px; font-size: 14px; outline: none;
 }
-.dark-group select option { background: #1c1b21; color: #fff; }
-.dark-group input:focus, .dark-group select:focus { border-bottom-color: #936bf0; }
+.dark-group input:focus, .dark-group select:focus { border-color: #936bf0; }
 .toggle-pass {
-    position: absolute; right: 4px; bottom: 8px; background: none; border: none;
-    color: #a1a1aa; cursor: pointer; font-size: 14px;
+    position: absolute; right: 10px; bottom: 9px; background: none; border: none;
+    color: #a1a1aa; cursor: pointer; font-size: 14px; padding: 0;
 }
 .btn-purple {
     width: 100%; background: #936bf0; color: #fff; border: none; padding: 13px;
@@ -56,13 +46,13 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #14131
 .login-right h1 { font-size: 36px; line-height: 1.15; margin: 10px 0; }
 .login-right p { margin: 0; font-size: 14px; color: #ede9fe; }
 
-/* 2. SIDEBAR DASHBOARD (SECOND IMAGE STYLE) */
+/* SIDEBAR DASHBOARD */
 .app-layout { display: flex; min-height: 100vh; background: #f6f7f9; }
 .sidebar {
-    width: 240px; background: #ffffff; border-right: 1px solid #e5e7eb;
+    width: 240px; background: #fff; border-right: 1px solid #e5e7eb;
     padding: 24px 16px; display: flex; flex-direction: column; justify-content: space-between;
 }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #1f2937; padding: 0 10px 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: #1f2937; padding: 0 10px 24px; }
 .brand-dot { width: 28px; height: 28px; border-radius: 8px; background: #2d6a4f; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; }
 .nav-item {
     display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 10px;
@@ -72,59 +62,37 @@ body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #14131
 .nav-item:hover:not(.active) { background: #f3f4f6; }
 .main-area { flex: 1; padding: 24px 30px; overflow-y: auto; }
 
-.topbar {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px;
-}
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
 .topbar-title h2 { margin: 0; font-size: 22px; color: #111827; }
 .topbar-title span { font-size: 12px; color: #6b7280; }
-.search-box {
-    background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 9px 14px; width: 260px; font-size: 14px;
-}
-.profile-pill {
-    display: flex; align-items: center; gap: 10px; background: #fff; padding: 7px 14px;
-    border-radius: 30px; border: 1px solid #e5e7eb; font-size: 13px;
-}
-.avatar-circle {
-    width: 32px; height: 32px; border-radius: 50%; background: #2d6a4f; color: #fff;
-    display: flex; align-items: center; justify-content: center; font-weight: bold;
-}
+.search-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 9px 14px; width: 260px; font-size: 14px; }
+.profile-pill { display: flex; align-items: center; gap: 10px; background: #fff; padding: 7px 14px; border-radius: 30px; border: 1px solid #e5e7eb; font-size: 13px; }
+.avatar-circle { width: 32px; height: 32px; border-radius: 50%; background: #2d6a4f; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; }
 
-/* WARM GREEN-ORANGE BANNER */
 .hero-banner {
     background: linear-gradient(95deg, #d99b52 0%, #7d9674 48%, #2d6a4f 100%);
     border-radius: 16px; padding: 26px 30px; color: #fff; margin-bottom: 22px;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
 }
 .hero-banner small { background: rgba(255,255,255,0.2); padding: 4px 10px; border-radius: 20px; font-size: 12px; }
-.hero-banner h3 { margin: 10px 0 6px; font-size: 22px; max-width: 520px; }
+.hero-banner h3 { margin: 10px 0 6px; font-size: 22px; }
 .hero-banner p { margin: 0; font-size: 13px; opacity: 0.92; }
 
-/* 4 STAT CARDS */
 .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 22px; }
-.stat-card {
-    background: #fff; padding: 18px; border-radius: 14px; border: 1px solid #eef0f3;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-}
+.stat-card { background: #fff; padding: 18px; border-radius: 14px; border: 1px solid #eef0f3; }
 .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .stat-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; }
 .badge-pill { font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: 600; }
 .stat-label { font-size: 13px; color: #6b7280; margin: 0 0 4px; }
 .stat-value { font-size: 24px; font-weight: 700; color: #111827; margin: 0; }
 
-/* CONTENT CARDS & FORMS */
 .panel-card { background: #fff; padding: 22px; border-radius: 14px; border: 1px solid #eef0f3; margin-bottom: 20px; }
 .panel-card h3 { margin: 0 0 14px; font-size: 17px; color: #111827; }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form-group { display: flex; flex-direction: column; }
 .form-group.full-width { grid-column: 1 / -1; }
 .form-group label { font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 5px; }
-.form-group input, .form-group select {
-    padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px;
-}
-.btn-green {
-    background: #2d6a4f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px;
-    font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px; margin-right: 6px;
-}
+.form-group input, .form-group select { padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+.btn-green { background: #2d6a4f; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px; margin-right: 6px; }
 .btn-green:hover { background: #1b4332; }
 .btn-light { background: #f3f4f6; color: #374151; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 14px; }
 .btn-sm-edit { background: #fff1e6; color: #d97706; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 600; cursor: pointer; margin-right: 4px; }
@@ -144,14 +112,11 @@ th { color: #6b7280; font-weight: 600; background: #f9fafb; }
     .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #e5e7eb; padding: 14px; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 520px) {
-    .dark-grid, .form-grid, .stats-grid { grid-template-columns: 1fr; }
-}
+@media (max-width: 520px) { .dark-grid, .form-grid, .stats-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 
-<!-- 1. SPLIT-SCREEN LOGIN PAGE -->
 <div id="loginPage" class="login-wrapper">
     <div class="split-card">
         <div class="login-left">
@@ -161,15 +126,15 @@ th { color: #6b7280; font-weight: 600; background: #f9fafb; }
                 <div class="dark-grid">
                     <div class="dark-group">
                         <label for="htName">Headteacher Full Name *</label>
-                        <input id="htName" placeholder="Enter full name" required>
+                        <input id="htName" type="text" placeholder="Enter full name" required>
                     </div>
                     <div class="dark-group">
                         <label for="htStaffId">Staff ID *</label>
-                        <input id="htStaffId" placeholder="Enter staff ID" required>
+                        <input id="htStaffId" type="text" placeholder="Enter staff ID" required>
                     </div>
                     <div class="dark-group full-width">
                         <label for="schoolName">School Name *</label>
-                        <input id="schoolName" placeholder="Enter school name" required>
+                        <input id="schoolName" type="text" placeholder="Enter school name" required>
                     </div>
                     <div class="dark-group">
                         <label for="htEmail">Official Email *</label>
@@ -190,3 +155,13 @@ th { color: #6b7280; font-weight: 600; background: #f9fafb; }
                     </div>
                     <div class="dark-group">
                         <label for="password">Password *</label>
+                        <input id="password" type="password" placeholder="Enter password" minlength="6" required>
+                        <button type="button" class="toggle-pass" onclick="togglePassword()" title="Show or hide password">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-purple">Login</button>
+            </form>
+        </div>
+        <div class="login-right">
+            <div>
+                <h1>Welcome to<br>headteacher portal</h1>
