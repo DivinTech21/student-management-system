@@ -1,2 +1,5 @@
-# student-management-system
-student management system
+---
+title: Student Management System
+sdk: static
+pinned: false
+---
